@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: note-algorithm-service
+
+algorithm:
+  # 开发期目录扫描的类名白名单：A00tool、A01binarySystem … class205 这些老包名
+  # 打包成 fat jar 后类来自索引文件，这条只影响"新加文件能否自动被发现"
+  scan-pattern: '^(A\d{2}[A-Za-z]*|class\d{3})\..*'
+  # 刷题类普遍带 static 状态，默认串行；确认无状态后再调大
+  max-concurrency: 1
+  default-timeout-ms: 3000
+  max-timeout-ms: 10000
+  queue-wait-ms: 2000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.note: INFO

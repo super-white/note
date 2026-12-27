@@ -1,0 +1,19 @@
+# 构建产物
+target/
+*.class
+out/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# 前端
+node_modules/
+dist/
+.vite/
+
+# 系统
+Thumbs.db
+.DS_Store
